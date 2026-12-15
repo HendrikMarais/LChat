@@ -37,12 +37,11 @@ mcpServers:
       - "duckduckgo-mcp-server"
     startup: true
     serverInstructions: true
-
-  wikipedia-research:
-    type: stdio
-    command: npx
-    args:
-      - "-y"
-      - "@cyanheads/wikipedia-mcp-server"
-    startup: true
-    serverInstructions: true      
+    
+  fetch:
+      type: stdio
+      command: uvx
+      args:
+        - "mcp-server-fetch"
+      startup: true
+      serverInstructions: true  
