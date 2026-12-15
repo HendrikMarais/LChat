@@ -39,9 +39,9 @@ mcpServers:
     serverInstructions: true
     
   fetch:
-      type: stdio
-      command: uvx
-      args:
-        - "mcp-server-fetch"
+    type: stdio
+    command: uvx
+    args:
+      - "mcp-server-fetch"
       startup: true
       serverInstructions: true  
