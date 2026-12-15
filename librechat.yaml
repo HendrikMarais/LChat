@@ -1,0 +1,39 @@
+version: 1.2.1
+cache: true
+
+endpoints:
+
+  custom:
+    - name: "NVIDIA"
+      apiKey: "${NVIDIA_API_KEY}"
+      baseURL: "https://integrate.api.nvidia.com/v1"
+      models:
+        default:
+          - "thinkingmachines/inkling-2-small"
+          - "meta/llama-3.3-70b-instruct"
+          - "qwen/qwen2.5-coder-32b-instruct"
+        fetch: true
+      titleConvo: true
+      titleModel: "thinkingmachines/inkling-2-small"
+      summarize: false
+      forcePrompt: false
+      modelDisplayLabel: "NVIDIA"
+
+mcpSettings:
+  allowedDomains:
+    - "https://api.githubcopilot.com"
+
+mcpServers:
+  github:
+    type: streamable-http
+    url: "https://api.githubcopilot.com/mcp/"
+    headers:
+      Authorization: "Bearer ${GITHUB_TOKEN}"
+
+  desktop-commander:
+    type: stdio
+    command: npx
+    args:
+      - -y
+      - "@wonderwhy-er/desktop-commander"
+    serverInstructions: "Always create and work inside /tmp/workspace so files are clean and isolated. Never modify LibreChat's own app files." 
