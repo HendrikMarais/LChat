@@ -29,11 +29,20 @@ mcpServers:
     url: "https://api.githubcopilot.com/mcp/"
     headers:
       Authorization: "Bearer ${GITHUB_TOKEN}"
+    
+  web-research:
+    type: stdio
+    command: uvx
+    args:
+      - "duckduckgo-mcp-server"
+    startup: true
+    serverInstructions: true
 
-  desktop-commander:
+  wikipedia-research:
     type: stdio
     command: npx
     args:
-      - -y
-      - "@wonderwhy-er/desktop-commander"
-    serverInstructions: "Always create and work inside /tmp/workspace so files are clean and isolated. Never modify LibreChat's own app files." 
+      - "-y"
+      - "@cyanheads/wikipedia-mcp-server"
+    startup: true
+    serverInstructions: true      
