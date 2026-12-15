@@ -37,5 +37,3 @@ mcpServers:
       - "duckduckgo-mcp-server"
     startup: true
     serverInstructions: true
-      startup: true
-      serverInstructions: true  
